@@ -1,0 +1,10 @@
+/workspace/scratch/7b6d75bb8704/output/lab03_parts/experiments/reorder_warning.cpp: In constructor ‘ReorderProbe::ReorderProbe()’:
+/workspace/scratch/7b6d75bb8704/output/lab03_parts/experiments/reorder_warning.cpp:8:9: warning: ‘ReorderProbe::second_’ will be initialized after [-Wreorder]
+    8 |     int second_;
+      |         ^~~~~~~
+/workspace/scratch/7b6d75bb8704/output/lab03_parts/experiments/reorder_warning.cpp:7:9: warning:   ‘int ReorderProbe::first_’ [-Wreorder]
+    7 |     int first_;
+      |         ^~~~~~
+/workspace/scratch/7b6d75bb8704/output/lab03_parts/experiments/reorder_warning.cpp:5:5: warning:   when initialized here [-Wreorder]
+    5 |     ReorderProbe() : second_(2), first_(1) {}
+      |     ^~~~~~~~~~~~

@@ -1,0 +1,20 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/7b6d75bb8704/build_lab03_final
+
+[ 14%] Building CXX object CMakeFiles/parts.dir/src/part.cpp.o
+[ 28%] Building CXX object CMakeFiles/parts.dir/src/mechanic.cpp.o
+[ 42%] Linking CXX static library libparts.a
+[ 42%] Built target parts
+[ 57%] Building CXX object CMakeFiles/parts_tests.dir/tests/parts_test.cpp.o
+[ 71%] Building CXX object CMakeFiles/lifetime_demo.dir/src/lifetime_demo.cpp.o
+[ 85%] Linking CXX executable lifetime_demo
+[ 85%] Built target lifetime_demo
+[100%] Linking CXX executable parts_tests
+[100%] Built target parts_tests

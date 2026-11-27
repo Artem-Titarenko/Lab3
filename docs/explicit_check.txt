@@ -1,0 +1,70 @@
+part_implicit: EXPECTED REJECTION
+/workspace/scratch/7b6d75bb8704/lab03_part_implicit.cpp: In function ‘int main()’:
+/workspace/scratch/7b6d75bb8704/lab03_part_implicit.cpp:4:28: error: conversion from ‘std::string’ {aka ‘std::__cxx11::basic_string<char>’} to non-scalar type ‘Part’ requested
+    4 | int main() { Part p = std::string{"A"}; }
+      |                            ^~~~~~~~~~~
+
+mechanic_implicit: EXPECTED REJECTION
+/workspace/scratch/7b6d75bb8704/lab03_mechanic_implicit.cpp: In function ‘int main()’:
+/workspace/scratch/7b6d75bb8704/lab03_mechanic_implicit.cpp:4:32: error: conversion from ‘std::string’ {aka ‘std::__cxx11::basic_string<char>’} to non-scalar type ‘Mechanic’ requested
+    4 | int main() { Mechanic m = std::string{"Артем"}; }
+      |                                ^~~~~~~~~~~~~~~
+
+part_direct: PASS
+
+mechanic_direct: PASS
+
+const_field: EXPECTED REJECTION
+/workspace/scratch/7b6d75bb8704/lab03_const_field.cpp: In function ‘int main()’:
+/workspace/scratch/7b6d75bb8704/lab03_const_field.cpp:4:34: error: no match for ‘operator=’ (operand types are ‘const std::string’ {aka ‘const std::__cxx11::basic_string<char>’} and ‘const char [2]’)
+    4 | int main() { Part p{}; p.sku() = "B"; }
+      |                                  ^~~
+In file included from /usr/include/c++/14/string:54,
+                 from /workspace/scratch/7b6d75bb8704/output/lab03_parts/src/part.h:3,
+                 from /workspace/scratch/7b6d75bb8704/lab03_const_field.cpp:1:
+/usr/include/c++/14/bits/basic_string.h:817:7: note: candidate: ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ (near match)
+  817 |       operator=(const basic_string& __str)
+      |       ^~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:817:7: note:   passing ‘const std::string*’ {aka ‘const std::__cxx11::basic_string<char>*’} as ‘this’ argument discards qualifiers
+/usr/include/c++/14/bits/basic_string.h:828:7: note: candidate: ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ (near match)
+  828 |       operator=(const _CharT* __s)
+      |       ^~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:828:7: note:   passing ‘const std::string*’ {aka ‘const std::__cxx11::basic_string<char>*’} as ‘this’ argument discards qualifiers
+/usr/include/c++/14/bits/basic_string.h:840:7: note: candidate: ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(_CharT) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ (near match)
+  840 |       operator=(_CharT __c)
+      |       ^~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:840:7: note:   conversion of argument 1 would be ill-formed:
+/workspace/scratch/7b6d75bb8704/lab03_const_field.cpp:4:34: error: invalid conversion from ‘const char*’ to ‘char’ [-fpermissive]
+    4 | int main() { Part p{}; p.sku() = "B"; }
+      |                                  ^~~
+      |                                  |
+      |                                  const char*
+/usr/include/c++/14/bits/basic_string.h:858:7: note: candidate: ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ (near match)
+  858 |       operator=(basic_string&& __str)
+      |       ^~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:858:7: note:   passing ‘const std::string*’ {aka ‘const std::__cxx11::basic_string<char>*’} as ‘this’ argument discards qualifiers
+/usr/include/c++/14/bits/basic_string.h:941:8: note: candidate: ‘template<class _Tp> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_If_sv<_Tp, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const _Tp&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’
+  941 |        operator=(const _Tp& __svt)
+      |        ^~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:941:8: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/14/bits/char_traits.h:50,
+                 from /usr/include/c++/14/string:42:
+/usr/include/c++/14/type_traits: In substitution of ‘template<bool _Cond, class _Tp> using std::enable_if_t = typename std::enable_if::type [with bool _Cond = false; _Tp = std::__cxx11::basic_string<char>&]’:
+/usr/include/c++/14/bits/basic_string.h:149:8:   required by substitution of ‘template<class _CharT, class _Traits, class _Alloc> template<class _Tp, class _Res> using std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_If_sv = std::enable_if_t<((bool)std::__and_<std::is_convertible<const _Tp&, std::basic_string_view<_CharT, _Traits> >, std::__not_<std::is_convertible<const _Tp*, const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>*> >, std::__not_<std::is_convertible<const _Tp&, const _CharT*> > >::value), _Res> [with _Tp = char [2]; _Res = std::__cxx11::basic_string<char>&; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’
+  149 |         using _If_sv = enable_if_t<
+      |               ^~~~~~
+/usr/include/c++/14/bits/basic_string.h:941:8:   required by substitution of ‘template<class _Tp> std::__cxx11::basic_string<char>::_If_sv<_Tp, std::__cxx11::basic_string<char>&> std::__cxx11::basic_string<char>::operator=(const _Tp&) [with _Tp = char [2]]’
+  941 |        operator=(const _Tp& __svt)
+      |        ^~~~~~~~
+/workspace/scratch/7b6d75bb8704/lab03_const_field.cpp:4:34:   required from here
+    4 | int main() { Part p{}; p.sku() = "B"; }
+      |                                  ^~~
+/usr/include/c++/14/type_traits:2711:11: error: no type named ‘type’ in ‘struct std::enable_if<false, std::__cxx11::basic_string<char>&>’
+ 2711 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;
+      |           ^~~~~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:926:7: note: candidate: ‘std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(std::initializer_list<_Tp>) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’
+  926 |       operator=(initializer_list<_CharT> __l)
+      |       ^~~~~~~~
+/usr/include/c++/14/bits/basic_string.h:926:42: note:   no known conversion for argument 1 from ‘const char [2]’ to ‘std::initializer_list<char>’
+  926 |       operator=(initializer_list<_CharT> __l)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~^~~

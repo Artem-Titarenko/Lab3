@@ -1,0 +1,25 @@
+Запуск із ASAN_OPTIONS=detect_leaks=1. Код виходу: 1
+Part ctor GLOBAL live=1
+--- begin main ---
+Part ctor AUTO live=2
+Part ctor STATIC live=3
+--- touch static ---
+--- touch static ---
+Part ctor INNER live=4
+Mechanic ctor 7 live=1
+Mechanic dtor 7 live=0
+Part dtor INNER live=3
+Part ctor DYNAMIC live=4
+Part ctor OWNED live=5
+Part ctor VECTOR live=6
+Part ctor TEMP live=7
+Part dtor TEMP live=6
+--- end main ---
+Part dtor VECTOR live=5
+Part dtor OWNED live=4
+Part dtor AUTO live=3
+Part dtor STATIC live=2
+Part dtor GLOBAL live=1
+==8==LeakSanitizer has encountered a fatal error.
+==8==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==8==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
